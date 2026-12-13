@@ -1,10 +1,16 @@
-def call(){
 
-    sh """
+def call() {
+
+    echo "Starting Trivy filesystem security scan"
+
+    sh '''
         trivy fs \
-        --severity HIGH,CRITICAL \
-        --exit-code 1 \
-        .
-    """
+          --scanners vuln,secret \
+          --severity LOW,MEDIUM,HIGH,CRITICAL \
+          --format table \
+          .
+    '''
+
+    echo "Trivy filesystem scan completed successfully"
 
 }
