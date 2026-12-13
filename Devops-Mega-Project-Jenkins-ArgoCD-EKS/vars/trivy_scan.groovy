@@ -1,3 +1,10 @@
 def call(){
-  sh "trivy fs ."
+
+    sh """
+        trivy fs \
+        --severity HIGH,CRITICAL \
+        --exit-code 1 \
+        .
+    """
+
 }
